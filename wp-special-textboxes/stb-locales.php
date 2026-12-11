@@ -17,6 +17,15 @@ if (!class_exists('StbLocales')) {
                     'leftToRight' => __('Left-to-Right', 'wp-special-textboxes'),
                     'rightToLeft' => __('Right-to-Left', 'wp-special-textboxes'),
                     'saveTooltip' => __('Save', 'wp-special-textboxes'),
+                    'edit' => __('Edit', 'wp-special-textboxes'),
+                    'delete' => __('Delete', 'wp-special-textboxes'),
+                    'deleteForever' => __('Delete Forever', 'wp-special-textboxes'),
+                    'undo' => __('Undo', 'wp-special-textboxes'),
+                    'version' => __('Version', 'wp-special-textboxes'),
+                    'upload' => __('Upload', 'wp-special-textboxes'),
+                    'update' => __('Update', 'wp-special-textboxes'),
+                    'download' => __('Download', 'wp-special-textboxes'),
+                    'add' => __('Add', 'wp-special-textboxes'),
                 ],
                 'header' => [
                     'version' => __('Version', 'wp-special-textboxes'),
@@ -112,6 +121,13 @@ if (!class_exists('StbLocales')) {
                             'preview' => __('preview', 'wp-special-textboxes'),
                         ],
                     ],
+                    'remoteSettings' => [
+                        'caption' => __('Themes Repository Settings', 'wp-special-textboxes'),
+                        'actionsString' => __('Define themes repository parameters', 'wp-special-textboxes'),
+                        'serverUrl' => __('Repository Server URL', 'wp-special-textboxes'),
+                        'serverUrlTooltip' => __('Enter remote themes repository server URL without trailing slash', 'wp-special-textboxes'),
+                        'allowRemoteThemes' => __('Allow remote themes repository connection?', 'wp-special-textboxes'),
+                    ],
                     'systemSettings' => [
                         'caption' => __('System Settings', 'wp-special-textboxes'),
                         'loadingCaption' => __('Define mode of CSS loading', 'wp-special-textboxes'),
@@ -170,6 +186,13 @@ if (!class_exists('StbLocales')) {
                         ],
                     ],
                 ],
+                'themes' => [
+                    'stored' => __('Stored', 'wp-special-textboxes'),
+                    'isStoredLocally' => __('Locally (on your server)', 'wp-special-textboxes'),
+                    'isStoredRemote' => __('Remotely, in the STB Themes repository', 'wp-special-textboxes'),
+                    'activate' => __('Activate', 'wp-special-textboxes'),
+                    'active' => __('Active', 'wp-special-textboxes'),
+                ],
                 'messages' => [
                     'settings' => [
                         'savingSuccess' => __('Plugin settings are successfully saved', 'wp-special-textboxes'),
@@ -182,6 +205,8 @@ if (!class_exists('StbLocales')) {
                     'themes' => [
                         'savingSuccess' => __('Theme is successfully activated.', 'wp-special-textboxes'),
                         'savingError' => __('An error occurred during activating theme...', 'wp-special-textboxes'),
+                        'downloadingSuccess' => __('Theme is successfully downloaded.', 'wp-special-textboxes'),
+                        'downloadingError' => __('An error occurred during downloading theme...', 'wp-special-textboxes'),
                     ],
                 ],
             ];

@@ -22,7 +22,7 @@ if (!class_exists("SpecialTextBoxes")) {
 
         public function __construct()
         {
-            define('STB_VERSION', '6.6.1');
+            define('STB_VERSION', '7.0.1');
             define('STB_DB_VERSION', '2.0');
             define('STB_DIR', dirname(__FILE__) . '/');
             define('STB_DOMAIN', 'wp-special-textboxes');
@@ -35,9 +35,10 @@ if (!class_exists("SpecialTextBoxes")) {
 
             add_filter('comment_text', 'do_shortcode');
 
-            add_shortcode('stextbox', array(&$this, 'doShortcode'));
-            add_shortcode('stb', array(&$this, 'doShortcode2'));
-            add_shortcode('sgreybox', array(&$this, 'doShortcodeGrey'));
+            add_shortcode('stextbox', [$this, 'doShortcode']);
+            add_shortcode('stb', [$this, 'doShortcode2']);
+            add_shortcode('stbpro', [$this, 'doShortcode2']);
+            add_shortcode('sgreybox', [$this, 'doShortcodeGrey']);
 
             $this->stbTools = new StbTools();
             $this->stbDbTools = new StbDbTools();
@@ -169,10 +170,12 @@ if (!class_exists("SpecialTextBoxes")) {
             // Styles
             wp_enqueue_style('stbCoreCSS', STB_URL . 'css/stb-core.css', false, STB_VERSION);
             if ($this->settings['cssLoading'] === 'static') {
+                wp_enqueue_style('stbVarsCss', STB_URL . 'css/stb-vars.css', false, STB_VERSION);
                 wp_enqueue_style('stbCommonCSS', STB_URL . 'css/stb-common.css', false, STB_VERSION);
                 wp_enqueue_style('stbColorsCSS', STB_URL . 'css/stb-colors.css', false, STB_VERSION);
             } elseif ($this->settings['cssLoading'] === 'dynamic') {
                 $inlineStyles = $this->stbStyles->getStyles();
+                wp_add_inline_style('stbCoreCSS', $inlineStyles['vars']);
                 wp_add_inline_style('stbCoreCSS', $inlineStyles['common']);
                 wp_add_inline_style('stbCoreCSS', $inlineStyles['colors']);
             }
@@ -226,7 +229,7 @@ if (!class_exists("SpecialTextBoxes")) {
                 'shadow' => ''],
                 !!$atts ? $atts : []);
 
-            $block = new StbBlock($content, $attributes['id'], $attributes['caption'], $attributes);
+            $block = new StbBlock($content, $attributes['id'], $attributes['caption'], $attributes, true);
             return $block->block;
         }
 
@@ -239,9 +242,37 @@ if (!class_exists("SpecialTextBoxes")) {
 
         public function doShortcodeGrey($atts, string $content = null): string
         {
-            $attributes = !!$atts ? $atts : [];
-            $attributes['id'] = 'grey';
-            return $this->doShortcode($attributes, $content);
+            $attributes = shortcode_atts([
+                'id' => 'grey',
+                'mode' => '',
+                'level' => 0,
+                'caption' => '',
+                'defcaption' => '',
+                'color' => '',
+                'ccolor' => '',
+                'bcolor' => '',
+                'bgcolor' => '',
+                'bgcolorto' => '',
+                'cbgcolor' => '',
+                'cbgcolorto' => '',
+                'bwidth' => '',
+                'image' => '',
+                'big' => '',
+                'float' => 'false',
+                'align' => 'left',
+                'width' => '200',
+                'collapsed' => '',
+                'mtop' => '',
+                'mleft' => '',
+                'mbottom' => '',
+                'mright' => '',
+                'direction' => '',
+                'collapsing' => 'default',
+                'shadow' => ''],
+                !!$atts ? $atts : []);
+
+            $block = new StbBlock($content, $attributes['id'], $attributes['caption'], $attributes, false);
+            return $block->block;
         }
 
         public function highlightText($content = null, $id = 'warning', $caption = '', $atts = null): string

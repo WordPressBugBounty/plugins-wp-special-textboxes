@@ -17,8 +17,13 @@ if (!class_exists('StbDefaultThemes')) {
         {
             $this->stbRetro = [
                 'name' => __('STB Retro Theme', 'wp-special-textboxes'),
+                'version' => '1.0.0',
                 'slug' => 'stb-retro',
                 'description' => __('This theme is a repetition of styles included into first version of the “Special Text Boxes” plugin.', 'wp-special-textboxes'),
+                'image' => null,
+                'demo' => '',
+                'author' => 'minimus',
+                'authorUri' => 'https://simplelib.com',
                 'styles' => [
                     [
                         'slug' => "alert",
@@ -258,8 +263,13 @@ if (!class_exists('StbDefaultThemes')) {
 
             $this->stbDark = [
                 'name' => __('STB Dark Theme', 'wp-special-textboxes'),
+                'version' => '1.0.0',
                 'slug' => 'stb-dark',
                 'description' => __('Colored content boxes with dark captions.', 'wp-special-textboxes'),
+                'image' => null,
+                'demo' => '',
+                'author' => 'minimus',
+                'authorUri' => 'https://simplelib.com',
                 'styles' => [
                     [
                         'slug' => "alert",
@@ -499,8 +509,13 @@ if (!class_exists('StbDefaultThemes')) {
 
             $this->stbLight = [
                 'name' => __('STB Light Theme', 'wp-special-textboxes'),
+                'version' => '1.0.0',
                 'slug' => 'stb-light',
                 'description' => __('Light content boxes with colored captions.', 'wp-special-textboxes'),
+                'image' => null,
+                'demo' => '',
+                'author' => 'minimus',
+                'authorUri' => 'https://simplelib.com',
                 'styles' => [
                     [
                         'slug' => "alert",
@@ -740,8 +755,13 @@ if (!class_exists('StbDefaultThemes')) {
 
             $this->stbMetro = [
                 'name' => __('STB Metro Theme', 'wp-special-textboxes'),
+                'version' => '1.0.0',
                 'slug' => 'stb-metro',
                 'description' => __('Flat colored content boxes, clone of Windows Metro theme.', 'wp-special-textboxes'),
+                'image' => null,
+                'demo' => '',
+                'author' => 'minimus',
+                'authorUri' => 'https://simplelib.com',
                 'styles' => [
                     [
                         'slug' => "alert",
@@ -980,10 +1000,10 @@ if (!class_exists('StbDefaultThemes')) {
             ];
 
             $this->defaultThemes = [
+                'stb-metro' => $this->stbMetro,
                 'stb-retro' => $this->stbRetro,
                 'stb-dark' => $this->stbDark,
                 'stb-light' => $this->stbLight,
-                'stb-metro' => $this->stbMetro,
             ];
 
             $this->count = count($this->defaultThemes);
@@ -1012,13 +1032,33 @@ if (!class_exists('StbDefaultThemes')) {
             return $this->defaultThemes;
         }
 
+        public function getPreparedThemes(): array
+        {
+            return array_map(fn($theme): array => [
+                'slug' => $theme['slug'],
+                'name' => $theme['name'],
+                'version' => $theme['version'],
+                'description' => $theme['description'],
+                'image' => STB_URL . 'images/themes/' . $theme['slug'] . '-theme.webp',
+                'demo' => $theme['demo'],
+                'author' => $theme['author'],
+                'authorUri' => $theme['authorUri'],
+                'styles' => serialize($theme['styles']),
+                'settings' => serialize($theme['settings']),
+            ], [$this->stbRetro, $this->stbDark, $this->stbLight, $this->stbMetro]);
+        }
+
         public function getThemesInfo(): array
         {
             return array_map(fn($theme): array => [
                 'name' => $theme['name'],
+                'version' => $theme['version'],
                 'slug' => $theme['slug'],
                 'description' => $theme['description'],
-                'image' => STB_URL . 'images/themes/' . $theme['slug'] . '-theme.jpg'
+                'image' => STB_URL . 'images/themes/' . $theme['slug'] . '-theme.webp',
+                'demo' => $theme['demo'],
+                'author' => $theme['author'],
+                'authorUri' => $theme['authorUri'],
             ],
                 [$this->stbRetro, $this->stbDark, $this->stbLight, $this->stbMetro]
             );

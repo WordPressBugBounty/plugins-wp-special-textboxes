@@ -1,4 +1,7 @@
 <?php
+
+use JetBrains\PhpStorm\Pure;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -8,7 +11,7 @@ if (!class_exists('StbTools')) {
         private array $settings = [];
         public array $defaultSettings = [];
 
-        public function __construct() {
+        #[Pure] public function __construct() {
             $this->defaultSettings = self::getDefaultSettings();
         }
 
@@ -18,6 +21,7 @@ if (!class_exists('StbTools')) {
                 'roundedCorners' => true,
                 'radius' => 5,
                 'borderStyle' => 'solid',
+                'borderWidth' => 1,
                 'margins' => [
                     'top' => 10,
                     'left' => 10,
@@ -30,7 +34,7 @@ if (!class_exists('StbTools')) {
                 'collapsed' => false,
                 'langDirect' => 'ltr',
                 'mode' => 'css', // css | js | php
-                'side' => 0,
+                'side' => 1,
                 'imgMinus' => [
                     'image' => '',
                     'defaultImage' => 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAKZJREFUeNrskr0NwjAQhZ9NaJmALbwIUwSJRdgAiTIVa2QBKNNQU1BSWPIPtnl2FERJ5DaWPp9cfE93OouUEmqOROVZAoDmIgQEcCZqjsjdXcm+MeNb7dpWaa3hnCt47wsxRuRVTzUjpcTQ92MHR14HYq2FMabUKSCE8JV+Eez6ReeUA+7A9gYMz66bNfuDTnY5OjY5iKzJ6k8/EE/eYvnK9QEfAQYA6/9arWk/ykwAAAAASUVORK5CYII=',
@@ -73,6 +77,8 @@ if (!class_exists('StbTools')) {
                     'height' => 'inherit',
                     'customHeight' => 0,
                 ],
+                'allowRemoteThemes' => 0,
+                'remoteThemesUri' => 'https://www.simplelib.com',
                 'deleteOptions' => 0,
                 'deleteDB' => 0,
                 'cssLoading' => 'dynamic' // static | styled | dynamic
@@ -110,7 +116,7 @@ if (!class_exists('StbTools')) {
                 'collapsed' => $options['collapsed'] == 'true',
                 'langDirect' => $options['langDirect'] ?? 'ltr',
                 'mode' => $options['mode'] ?? 'css',
-                'side' => (int)$options['side'],
+                'side' => (int)$options['side'] ?? 0,
                 'imgMinus' => [
                     'image' => $options['imgMinus'] ?? '',
                     'defaultImage' => 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAKZJREFUeNrskr0NwjAQhZ9NaJmALbwIUwSJRdgAiTIVa2QBKNNQU1BSWPIPtnl2FERJ5DaWPp9cfE93OouUEmqOROVZAoDmIgQEcCZqjsjdXcm+MeNb7dpWaa3hnCt47wsxRuRVTzUjpcTQ92MHR14HYq2FMabUKSCE8JV+Eez6ReeUA+7A9gYMz66bNfuDTnY5OjY5iKzJ6k8/EE/eYvnK9QEfAQYA6/9arWk/ykwAAAAASUVORK5CYII=',

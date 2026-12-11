@@ -68,12 +68,14 @@ if (!class_exists('SpecialTextBoxesAdmin') && class_exists('SpecialTextBoxes')) 
         {
             if ($hook == $this->menu_page) {
                 wp_enqueue_media();
+                wp_enqueue_style('stbTooltipCSS', STB_URL . 'css/tippy.css', false, STB_VERSION);
                 wp_enqueue_style('stbAdminCSS', STB_URL . 'css/stb-admin.css', false, STB_VERSION);
 
                 $options = [
                     'restData' => [
                         'root' => esc_url_raw(rest_url()),
                         'nonce' => $this->nonce,
+                        'restBase' => 'stb/v7/admin/',
                     ],
                     'texts' => [
                         'ok' => __('OK', 'wp-special-textboxes'),

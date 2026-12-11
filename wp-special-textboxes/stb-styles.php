@@ -1,4 +1,8 @@
 <?php
+
+use JetBrains\PhpStorm\ArrayShape;
+use JetBrains\PhpStorm\Pure;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -9,7 +13,7 @@ if (!class_exists('StbStyles')) {
         private array $settings;
         private array $colors;
 
-
+        private string $varsFile = STB_DIR . 'css/stb-vars.css';
         private string $coreFile = STB_DIR . 'css/stb-core.css';
         private string $commonFile = STB_DIR . 'css/stb-common.css';
         private string $colorsFile = STB_DIR . 'css/stb-colors.css';
@@ -45,6 +49,46 @@ if (!class_exists('StbStyles')) {
             else return "$inset{$offsetX}px {$offsetY}px {$blur}px $color";
         }
 
+        public function getVarsStyles(): string
+        {
+            $radius = $this->settings['roundedCorners'] ? $this->settings['radius'] : 0;
+            $boxShadow = self::getShadow('box', $this->settings['shadow']);
+            $textShadow = self::getShadow('text', $this->settings['text']['shadow']);
+            $margins = self::getMargins($this->settings['margins']);
+            $imgMinus = $this->settings['imgMinus']['enabled'] ? $this->settings['imgMinus']['image'] : $this->settings['imgMinus']['defaultImage'];
+            $imgPlus = $this->settings['imgPlus']['enabled'] ? $this->settings['imgPlus']['image'] : $this->settings['imgPlus']['defaultImage'];
+            $fontSize = ($this->settings['text']['font']['fontSize'] ?? false) ? "{$this->settings['text']['font']['fontSize']}px" : 'unset';
+            $fontFamily = ($this->settings['text']['font']['fontFamily'] ?? false) ? $this->settings['text']['font']['fontFamily'] : 'unset';
+            $captionFontSize = ($this->settings['caption']['font']['fontSize'] ?? false) ? "{$this->settings['caption']['font']['fontSize']}px" : 'unset';
+            $captionFontFamily = ($this->settings['caption']['font']['fontFamily'] ?? false) ? $this->settings['caption']['font']['fontFamily'] : 'unset';
+            $borderStyle = $this->settings['borderStyle'] ?? 'solid';
+            $borderWidth = $this->settings['borderWidth'] ?? 1;
+
+            return ":root {
+                /* BORDER */
+                --stb-border-radius: {$radius}px;
+                --stb-border-style: $borderStyle;
+                --stb-border-width: $borderWidth;
+  
+                /* MARGINS */
+                --stb-box-margin: $margins;
+  
+                /* FONT */
+                --stb-font-size: $fontSize;
+                --stb-font-family: $fontFamily;
+                --stb-caption-font-size: $captionFontSize;
+                --stb-caption-font-family: $captionFontFamily;
+
+                /* SHADOW */
+                --stb-box-shadow: $boxShadow;
+                --stb-text-shadow: $textShadow;
+
+                /* TOOL IMAGES */
+                --stb-img-minus: url($imgMinus);
+                --stb-img-plus: url($imgPlus);
+                }";
+        }
+
         public function getCoreStyles(): string
         {
             return '.stb-container {' .
@@ -56,7 +100,7 @@ if (!class_exists('StbStyles')) {
                 'overflow: hidden' .
                 '}' .
 
-                '.stb-container .stb-caption {' .
+                '.stb-container > .stb-caption {' .
                 '-ms-flex-order: 1;' .
                 'display: -ms-flexbox;' .
                 'display: flex;' .
@@ -65,7 +109,7 @@ if (!class_exists('StbStyles')) {
                 'order: 1' .
                 '}' .
 
-                '.stb-container .stb-caption .stb-logo {' .
+                '.stb-container > .stb-caption .stb-logo {' .
                 '-ms-flex-pack: center;' .
                 '-ms-flex-align: center;' .
                 '-ms-flex-order: 1;' .
@@ -78,18 +122,18 @@ if (!class_exists('StbStyles')) {
                 'width: 60px' .
                 '}' .
 
-                '.stb-container .stb-caption .stb-logo .stb-logo__image {' .
+                '.stb-container > .stb-caption .stb-logo .stb-logo__image {' .
                 'height: 50px;' .
                 'width: 50px' .
                 '}' .
 
-                '.stb-container .stb-caption .stb-caption-content {' .
+                '.stb-container > .stb-caption .stb-caption-content {' .
                 '-ms-flex-order: 2;' .
                 'display: none;' .
                 'order: 2' .
                 '}' .
 
-                '.stb-container .stb-caption .stb-tool {' .
+                '.stb-container > .stb-caption .stb-tool {' .
                 '-ms-flex-order: 3;' .
                 'display: none;' .
                 'order: 3' .
@@ -111,17 +155,17 @@ if (!class_exists('StbStyles')) {
                 'margin-block-end: 0' .
                 '}' .
 
-                '.stb-container.stb-image-small .stb-caption .stb-logo {' .
+                '.stb-container.stb-image-small > .stb-caption .stb-logo {' .
                 'height: 30px;' .
                 'width: 30px' .
                 '}' .
 
-                '.stb-container.stb-image-small .stb-caption .stb-logo .stb-logo__image {' .
+                '.stb-container.stb-image-small > .stb-caption .stb-logo .stb-logo__image {' .
                 'height: 25px;' .
                 'width: 25px' .
                 '}' .
 
-                '.stb-container.stb-image-none .stb-caption {' .
+                '.stb-container.stb-image-none > .stb-caption {' .
                 'display: none' .
                 '}' .
                 '.stb-container.stb-caption-box {' .
@@ -129,7 +173,7 @@ if (!class_exists('StbStyles')) {
                 'flex-direction: column' .
                 '}' .
 
-                '.stb-container.stb-caption-box .stb-caption {' .
+                '.stb-container.stb-caption-box > .stb-caption {' .
                 '-ms-flex-align: center;' .
                 'align-items: center;' .
                 'display: -ms-flexbox;' .
@@ -139,7 +183,7 @@ if (!class_exists('StbStyles')) {
                 'padding: 0 3px' .
                 '}' .
 
-                '.stb-container.stb-caption-box .stb-caption .stb-logo {' .
+                '.stb-container.stb-caption-box > .stb-caption .stb-logo {' .
                 '-ms-flex-pack: center;' .
                 '-ms-flex-align: center;' .
                 '-ms-flex-order: 1;' .
@@ -152,12 +196,12 @@ if (!class_exists('StbStyles')) {
                 'width: 27px' .
                 '}' .
 
-                '.stb-container.stb-caption-box .stb-caption .stb-logo .stb-logo__image {' .
+                '.stb-container.stb-caption-box > .stb-caption .stb-logo .stb-logo__image {' .
                 'height: 25px;' .
                 'width: 25px' .
                 '}' .
 
-                '.stb-container.stb-caption-box .stb-caption .stb-caption-content {' .
+                '.stb-container.stb-caption-box > .stb-caption .stb-caption-content {' .
                 '-ms-flex-order: 2;' .
                 'display: inherit;' .
                 'order: 2;' .
@@ -165,7 +209,7 @@ if (!class_exists('StbStyles')) {
                 'width: 100%' .
                 '}' .
 
-                '.stb-container.stb-caption-box .stb-caption .stb-tool {' .
+                '.stb-container.stb-caption-box > .stb-caption .stb-tool {' .
                 '-ms-flex-order: 3;' .
                 'cursor: pointer;' .
                 'display: inherit;' .
@@ -194,7 +238,7 @@ if (!class_exists('StbStyles')) {
                 'margin-block-end: 0' .
                 '}' .
 
-                '.stb-container.stb-caption-box.stb-fixed .stb-caption .stb-tool {' .
+                '.stb-container.stb-caption-box.stb-fixed > .stb-caption .stb-tool {' .
                 'display: none' .
                 '}' .
 
@@ -215,22 +259,11 @@ if (!class_exists('StbStyles')) {
 
         public function getCommonStyles(): string
         {
-            $radius = $this->settings['roundedCorners'] ? $this->settings['radius'] : 0;
-            $boxShadow = self::getShadow('box', $this->settings['shadow']);
-            $textShadow = self::getShadow('text', $this->settings['text']['shadow']);
-            $margins = self::getMargins($this->settings['margins']);
-            $imgMinus = $this->settings['imgMinus']['enabled'] ? $this->settings['imgMinus']['image'] : $this->settings['imgMinus']['defaultImage'];
-            $imgPlus = $this->settings['imgPlus']['enabled'] ? $this->settings['imgPlus']['image'] : $this->settings['imgPlus']['defaultImage'];
-            $fontSize = ($this->settings['text']['font']['fontSize'] ?? false) ? "{$this->settings['text']['font']['fontSize']}px" : 'unset';
-            $fontFamily = ($this->settings['text']['font']['fontFamily'] ?? false) ? $this->settings['text']['font']['fontFamily'] : 'unset';
-            $captionFontSize = ($this->settings['caption']['font']['fontSize'] ?? false) ? "{$this->settings['caption']['font']['fontSize']}px" : 'unset';
-            $captionFontFamily = ($this->settings['caption']['font']['fontFamily'] ?? false) ? $this->settings['caption']['font']['fontFamily'] : 'unset';
-
             return '.stb-container {' .
-                "border-radius: {$radius}px;" .
-                "-webkit-box-shadow: $boxShadow;" .
-                "box-shadow: $boxShadow;" .
-                "margin: $margins" .
+                "border-radius: var(--stb-border-radius);" .
+                "-webkit-box-shadow: var(--stb-box-shadow);" .
+                "box-shadow: var(--stb-box-shadow);" .
+                "margin: var(--stb-box-margin)" .
                 '}' .
 
                 '.stb-container.stb-widget {' .
@@ -239,27 +272,27 @@ if (!class_exists('StbStyles')) {
                 'box-shadow: none' .
                 '}' .
 
-                '.stb-container .stb-caption .stb-caption-content {' .
-                "font-size: $captionFontSize;" .
-                "font-family: $captionFontFamily" .
+                '.stb-container > .stb-caption .stb-caption-content {' .
+                "font-size: var(--stb-caption-font-size);" .
+                "font-family: var(--stb-caption-font-family);" .
                 '}' .
 
-                '.stb-container .stb-caption .stb-tool {' .
+                '.stb-container > .stb-caption .stb-tool {' .
                 'background-color: transparent;' .
-                "background-image: url($imgMinus);" .
+                "background-image: var(--stb-img-minus);" .
                 'background-position: 50%;' .
                 'background-repeat: no-repeat' .
                 '}' .
 
                 '.stb-container .stb-content {' .
                 'padding: 10px;' .
-                "font-size: $fontSize;" .
-                "font-family: $fontFamily;" .
-                "text-shadow: $textShadow" .
+                "font-size: var(--stb-font-size);" .
+                "font-family: var(--stb-font-family);" .
+                "text-shadow: var(--stb-text-shadow)" .
                 '}' .
 
-                '.stb-container.stb-collapsed .stb-caption .stb-tool {' .
-                "background-image: url($imgPlus)" .
+                '.stb-container.stb-collapsed > .stb-caption .stb-tool {' .
+                "background-image: var(--stb-img-plus);" .
                 '}' .
 
                 '.stb-container.stb-collapsed .stb-content {' .
@@ -289,8 +322,6 @@ if (!class_exists('StbStyles')) {
         {
             $slug = $colors['slug'];
             $color = $colors['colors']['body']['color'] ?? '#000';
-            $borderStyle = $this->settings['borderStyle'] ?? 'solid';
-            $borderWidth = $this->settings['borderWidth'] ?? 1;
             $borderColor = $colors['colors']['border']['color'] ?? '#000';
             $backgroundBody0 = $colors['colors']['body']['background'][0] ?? '#fff';
             $backgroundBody1 = $colors['colors']['body']['background'][1] ?? '#fff';
@@ -302,22 +333,19 @@ if (!class_exists('StbStyles')) {
 
             return ".stb-container.stb-style-$slug {" .
                 "color: $color;" .
-                "border: {$borderWidth}px $borderStyle $borderColor;" .
+                "border: var(--stb-border-width) var(--stb-border-style) $borderColor;" .
                 "background-image: -webkit-gradient(linear, left top, left bottom, color-stop(30%, $backgroundBody0), color-stop(90%, $backgroundBody1));" .
-                "background-image: -o-linear-gradient(top, $backgroundBody0 30%, $backgroundBody1 90%);" .
                 "background-image: linear-gradient(180deg, $backgroundBody0 30%, $backgroundBody1 90%);" .
                 '}' .
 
-                ".stb-container.stb-style-$slug .stb-caption {" .
+                ".stb-container.stb-style-$slug > .stb-caption {" .
                 "color: $captionColor;" .
                 "background-image: -webkit-gradient(linear, left top, left bottom, color-stop(30%, $backgroundCaption0), color-stop(90%, $backgroundCaption1));" .
-                "background-image: -o-linear-gradient(top, $backgroundCaption0 30%, $backgroundCaption1 90%);" .
                 "background-image: linear-gradient(180deg, $backgroundCaption0 30%, $backgroundCaption1 90%);" .
                 '}' .
 
-                ".stb-container.stb-style-$slug.stb-no-caption:not(.stb-caption-box) .stb-caption {" .
+                ".stb-container.stb-style-$slug.stb-no-caption:not(.stb-caption-box) > .stb-caption {" .
                 "background-image: -webkit-gradient(linear, left top, left bottom, color-stop(30%, $backgroundBody0), color-stop(90%, $backgroundBody1));" .
-                "background-image: -o-linear-gradient(top, $backgroundBody0 30%, $backgroundBody1 90%);" .
                 "background-image: linear-gradient(180deg, $backgroundBody0 30%, $backgroundBody1 90%);" .
                 '}';
         }
@@ -331,22 +359,50 @@ if (!class_exists('StbStyles')) {
             return $styles;
         }
 
-        public function getStyles(): array
+        #[ArrayShape(['vars' => "string", 'core' => "string", 'common' => "string", 'colors' => "string"])] public function getStyles(): array
         {
             return [
+                'vars' => self::getVarsStyles(),
                 'core' => self::getCoreStyles(),
                 'common' => self::getCommonStyles(),
                 'colors' => self::getColorStyles(),
             ];
         }
 
-        public function writeStyles(bool $core, bool $common, bool $colors): array
+        public function writeStyles(bool $vars, bool $core, bool $common, bool $colors): array
         {
             $styles = self::getStyles();
 
+            $varsResult = [];
             $coreResult = [];
             $commonResult = [];
             $colorsResult = [];
+
+            if ($vars) {
+                if (is_writable($this->varsFile) || !file_exists($this->varsFile)) {
+                    if ($handle = fopen($this->varsFile, 'w')) {
+                        fwrite($handle, $styles['vars']);
+                        fclose($handle);
+                        $varsResult = ['vars' => ['result' => true]];
+                    } else {
+                        $varsResult = [
+                            'vars' => [
+                                'result' => false,
+                                'error' => __("Can't open CSS file", 'wp-special-textboxes'),
+                                'file' => $this->varsFile
+                            ]
+                        ];
+                    }
+                } else {
+                    $varsResult = [
+                        'vars' => [
+                            'result' => false,
+                            'error' => __("CSS file is not writable", 'wp-special-textboxes'),
+                            'file' => $this->varsFile
+                        ]
+                    ];
+                }
+            }
 
             if ($core) {
                 if (is_writable($this->coreFile) || !file_exists($this->coreFile)) {
@@ -426,16 +482,17 @@ if (!class_exists('StbStyles')) {
                 }
             }
 
-            return array_merge($coreResult, $commonResult, $colorsResult);
+            return array_merge($varsResult, $coreResult, $commonResult, $colorsResult);
         }
 
         public function updateCSS(): array
         {
+            $vars = !file_exists($this->varsFile);
             $core = !file_exists($this->coreFile);
             $common = !file_exists($this->commonFile);
             $colors = !file_exists($this->colorsFile);
 
-            return self::writeStyles($core, $common, $colors);
+            return self::writeStyles($vars, $core, $common, $colors);
         }
     }
 }

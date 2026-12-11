@@ -15,6 +15,7 @@ if (!class_exists('StbBlock')) {
             'caption' => '',
             'atts' => [],
             'idNum' => 0,
+            'parse' => true,
         ];
         private array $styles;
         private array $style;
@@ -24,7 +25,7 @@ if (!class_exists('StbBlock')) {
 
         public string $block = '';
 
-        public function __construct($content = null, $id = 'warning', $caption = '', $atts = null)
+        public function __construct($content = null, $id = 'warning', $caption = '', $atts = null, bool $parse = true)
         {
             $this->stbTools = new StbTools();
             $this->stbDbTools = new StbDbTools();
@@ -34,6 +35,7 @@ if (!class_exists('StbBlock')) {
             $this->data['caption'] = $caption;
             $this->data['atts'] = $atts ?? [];
             $this->data['idNum'] = rand(1111, 9999);
+            $this->data['parse'] = $parse ?? true;
 
             $this->styles = self::getStyles();
             $this->style = self::getStyle($this->data['id']);
@@ -55,7 +57,7 @@ if (!class_exists('StbBlock')) {
         private function getStyle(string $slug): array
         {
             $styles = array_values(array_filter($this->styles, fn(array $st) => $st['slug'] === $slug));
-            return $styles[0];
+            return $styles[0] ?? [];
         }
 
         private function prepareAttributeValue(string $value)
@@ -114,10 +116,11 @@ if (!class_exists('StbBlock')) {
 
             $classes[] = "stb-style-$id";
             $classes[] = $this->data['caption'] !== '' || $atts['defcaption'] ? 'stb-caption-box' : '';
-            $classes[] = $this->settings['side'] === 0 ? 'stb-no-caption' : '';
+            $classes[] = ($this->settings['side'] ?? false) ? '' : 'stb-no-caption';
             $classes[] = $bigImg ? '' : 'stb-image-small';
             $classes[] = ($atts['collapsed'] ?? false) ? 'stb-collapsed' : '';
             $classes[] = (isset($atts['collapsing']) && $atts['collapsing'] === false) ? 'stb-fixed' : '';
+            $classes[] = ($atts['direction'] ?? 'ltr') === 'rtl' || $this->settings['langDirect'] === 'rtl' ? 'stb-rtl' : '';
 
             return array_reduce($classes, fn($acc, $curr) => $curr === '' ? $acc : $acc . " $curr", 'stb-container');
         }
@@ -195,6 +198,7 @@ if (!class_exists('StbBlock')) {
         {
             $content = $data['content'];
             $atts = self::normalizeAttributes($data['atts']);
+            $parse = $data['parse'] ?? true;
             $caption = esc_attr($atts['defcaption'] ? $this->style['caption'] : $data['caption'] ?? '');
             $iconSrc = $this->style['colors']['image']['enabled']
                 ? $this->style['colors']['image']['image']
@@ -207,6 +211,8 @@ if (!class_exists('StbBlock')) {
             $bodyStyle = self::getBodyStyle();
             $captionStyle = self::getCaptionStyle();
 
+            $contentForRender = $parse ? do_shortcode($content) : $content;
+
             return self::floatBoxWrapper(
                 "<div class='$classes'$containerStyle>" .
                 "<div class='stb-caption'$captionStyle>" .
@@ -215,7 +221,7 @@ if (!class_exists('StbBlock')) {
                 "<div class='stb-tool'></div>" .
                 '</div>' .
                 "<div class='stb-content'$bodyStyle>" .
-                do_shortcode($content) .
+                $contentForRender .
                 '</div>' .
                 '</div>');
         }

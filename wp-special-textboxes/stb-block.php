@@ -51,16 +51,17 @@ if (!class_exists('StbBlock')) {
 
         private function getStyles(): array
         {
-            return $this->stbDbTools->getCurrentColors(' WHERE trash IS FALSE');
+            return $this->stbDbTools->getCurrentColors(0);
         }
 
         private function getStyle(string $slug): array
         {
-            $styles = array_values(array_filter($this->styles, fn(array $st) => $st['slug'] === $slug));
+            $currentSlug = array_any($this->styles, fn(array $style) => $style['slug'] === $slug) ? $slug : 'info';
+            $styles = array_values(array_filter($this->styles, fn(array $st) => $st['slug'] === $currentSlug));
             return $styles[0] ?? [];
         }
 
-        private function prepareAttributeValue(string $value)
+        private function prepareAttributeValue(string $value): bool|int|string|null
         {
 
             if ($value === 'true') return true;
@@ -114,7 +115,7 @@ if (!class_exists('StbBlock')) {
             $id = $this->data['id'];
             $bigImg = $atts['big'] ?? $this->settings['bigImg'];
 
-            $classes[] = "stb-style-$id";
+            $classes[] = 'stb-style-' . sanitize_html_class((string)$id);
             $classes[] = $this->data['caption'] !== '' || $atts['defcaption'] ? 'stb-caption-box' : '';
             $classes[] = ($this->settings['side'] ?? false) ? '' : 'stb-no-caption';
             $classes[] = $bigImg ? '' : 'stb-image-small';
@@ -205,7 +206,7 @@ if (!class_exists('StbBlock')) {
                 : $this->style['colors']['image']['defaultImage'];
             $imageSrc = esc_attr($atts['image'] ?? $iconSrc);
 
-            $classes = self::getContainerClasses();
+            $classes = esc_attr(self::getContainerClasses());
 
             $containerStyle = self::getContainerStyle();
             $bodyStyle = self::getBodyStyle();
@@ -234,7 +235,7 @@ if (!class_exists('StbBlock')) {
                 : $this->style['colors']['image']['defaultImage'];
             $imageSrc = esc_attr($atts['image'] ?? esc_attr($iconSrc));
 
-            $classes = self::getContainerClasses();
+            $classes = esc_attr(self::getContainerClasses());
 
             return [
                 'before' => "<div class='$classes stb-widget'>",

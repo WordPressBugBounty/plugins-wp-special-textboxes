@@ -37,6 +37,8 @@ if (!class_exists('SpecialTextBoxesAdmin') && class_exists('SpecialTextBoxes')) 
         public function onActivate()
         {
             $stbAdminOptions = $this->getAdminOptions();
+            $stbAdminOptions['allowRemoteThemes'] = $stbAdminOptions['allowRemoteThemes'] ?? 0;
+            $stbAdminOptions['remoteThemesUri'] = $stbAdminOptions['remoteThemesUri'] ?? 'https://www.simplelib.com';
             update_option(STB_SETTINGS, $stbAdminOptions);
         }
 

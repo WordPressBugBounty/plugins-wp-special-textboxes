@@ -4,7 +4,7 @@ Donate link: http://www.simplelib.com
 Tags: content, performance, text, info, color
 Requires at least: 5.6
 Tested up to: 7.2
-Stable tag: 7.0.1
+Stable tag: 7.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -69,6 +69,11 @@ Use *stb* shortcode inside *stextbox* shortcode
 
 `[stextbox]Some text [stb]Some text in the indoor box[/stb][/stextbox]`
 
+= How do I connect to a remote repository of STB themes? =
+
+To set up a connection to a remote theme repository, go to the plugin settings page and enable the option "Allow remote themes repository connection" under the "Themes Repository Settings" section. Be sure to enter the server address in the "Repository Server URL" field within the same settings section.
+The official theme repository server is https://www.simplelib.com.
+
 More about Special Text Boxes usage and customising read on the [plugin page](http://www.simplelib.com/archives/wordpress-plugin-wp-special-textboxes/)
 
 == Screenshots ==
@@ -84,6 +89,8 @@ More about Special Text Boxes usage and customising read on the [plugin page](ht
 
 
 == Changelog ==
+= 7.0.2 =
+* Fixing a potential security vulnerability in the code
 = 7.0.1 =
 * Added a connection to the STB themes repository
 * Added the ability to download STB themes from the repository
@@ -283,6 +290,8 @@ More about Special Text Boxes usage and customising read on the [plugin page](ht
 * Initial upload
 
 == Upgrade Notice ==
+= 7.0.2 =
+Fixing a potential security vulnerability in the code
 = 6.6.1 =
 WordPress 7.1 ready. Minor fixes
 = 6.5.1 =

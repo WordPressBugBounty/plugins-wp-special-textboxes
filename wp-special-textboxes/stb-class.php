@@ -22,7 +22,7 @@ if (!class_exists("SpecialTextBoxes")) {
 
         public function __construct()
         {
-            define('STB_VERSION', '7.0.1');
+            define('STB_VERSION', '7.0.2');
             define('STB_DB_VERSION', '2.0');
             define('STB_DIR', dirname(__FILE__) . '/');
             define('STB_DOMAIN', 'wp-special-textboxes');
@@ -31,9 +31,10 @@ if (!class_exists("SpecialTextBoxes")) {
             define('STB_URL', plugins_url('/', __FILE__));
 
 
-            add_action('wp_enqueue_scripts', array(&$this, 'headerScripts'), 9999999999);
+            add_action('wp_enqueue_scripts', [$this, 'headerScripts'], 9999999999);
 
-            add_filter('comment_text', 'do_shortcode');
+            // Comments are untrusted input: never run shortcodes for guests (CVE-2024-8481).
+            add_filter('comment_text', [$this, 'commentShortcodes'], 10, 2);
 
             add_shortcode('stextbox', [$this, 'doShortcode']);
             add_shortcode('stb', [$this, 'doShortcode2']);
@@ -273,6 +274,19 @@ if (!class_exists("SpecialTextBoxes")) {
 
             $block = new StbBlock($content, $attributes['id'], $attributes['caption'], $attributes, false);
             return $block->block;
+        }
+
+        /**
+         * Expand shortcodes in a comment only when its author is a registered user who may
+         * already use shortcodes in posts (edit_posts). Guest and subscriber comments are
+         * returned unchanged.
+         */
+        public function commentShortcodes($text, $comment = null)
+        {
+            if (!($comment instanceof WP_Comment) || empty($comment->user_id) || !user_can((int)$comment->user_id, 'edit_posts')) {
+                return $text;
+            }
+            return do_shortcode($text);
         }
 
         public function highlightText($content = null, $id = 'warning', $caption = '', $atts = null): string

@@ -3,7 +3,7 @@
 Plugin Name: Special Text Boxes
 Plugin URI: https://www.simplelib.com/archives/special-text-boxes/
 Description: Adds simple colored text boxes to highlight some portion of post text. Use it for highlights warnings, alerts, infos and downloads in your blog posts. Visit <a href="http://www.simplelib.com/">SimpleLib blog</a> for more details.
-Version: 7.0.1
+Version: 7.0.2
 Author: minimus
 Author URI: https://simplelib.ru
 Text Domain: wp-special-textboxes

@@ -176,7 +176,7 @@ if (!class_exists('StbDbTools')) {
         {
             global $wpdb;
 
-            $sTable = $wpdb->prefix . "stb_stylez";
+            $sTable = $this->sTable;
             $sSql = is_null($filter) ? "SELECT * FROM $sTable st" : $wpdb->prepare("SELECT * FROM $sTable st WHERE st.trash = %d", [$filter]);
             $colors = $wpdb->get_results($sSql, ARRAY_A);
             $data = [];
@@ -196,7 +196,7 @@ if (!class_exists('StbDbTools')) {
         public function getColor(string $slug): array
         {
             global $wpdb;
-            $sTable = $wpdb->prefix . "stb_stylez";
+            $sTable = $this->sTable;
             $sSql = $wpdb->prepare("SELECT * FROM $sTable st WHERE st.slug = %s;", [$slug]);
             $colorSet = $wpdb->get_row($sSql, ARRAY_A);
 

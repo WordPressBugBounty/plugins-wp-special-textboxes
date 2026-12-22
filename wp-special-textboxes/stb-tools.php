@@ -159,6 +159,8 @@ if (!class_exists('StbTools')) {
                     'height' => $options['js_text_height'] ?? 'inherit',
                     'customHeight' => (int)$options['js_custom_text_height'],
                 ],
+                'allowRemoteThemes' => 0,
+                'remoteThemesUri' => 'https://www.simplelib.com',
                 'deleteOptions' => (int)$options['deleteOptions'],
                 'deleteDB' => (int)$options['deleteDB'],
                 'cssLoading' => $options['css_loading'] ?? 'dynamic'

@@ -126,7 +126,7 @@ if (!class_exists('StbLocales')) {
                         'actionsString' => __('Define themes repository parameters', 'wp-special-textboxes'),
                         'serverUrl' => __('Repository Server URL', 'wp-special-textboxes'),
                         'serverUrlTooltip' => __('Enter remote themes repository server URL without trailing slash', 'wp-special-textboxes'),
-                        'allowRemoteThemes' => __('Allow remote themes repository connection?', 'wp-special-textboxes'),
+                        'allowRemoteThemes' => __('Allow remote themes repository connection', 'wp-special-textboxes'),
                     ],
                     'systemSettings' => [
                         'caption' => __('System Settings', 'wp-special-textboxes'),
